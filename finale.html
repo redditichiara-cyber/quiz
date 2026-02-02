@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>San Valentino!</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css"/>
+</head>
+
+<body>
+    <div class="blocco">
+        <h1>Ti va di passare San Valentino insieme? ❤️</h1>
+
+        <div id="container-btn">
+            <button class="bottone1" id="si">Si</button>
+            <button class="bottone3" id="no">No</button>
+        </div>
+    </div>
+
+    <!-- overlay e popup -->
+    <div id="overlay"></div>
+    <div id="popup">
+        <h2>Ottima scelta, cosa facciamo di bello?</h2>
+        <div class="immagini-popup">
+            <img src="https://stickerly.pstatic.net/sticker_pack/O6tqcmLKwxgWWurjmyvLiQ/Q4OLKJ/16/4dcec6fd-47b9-4b40-a15c-bd77ec498874.png" alt="Bimba cuore con le mani">
+            <img src="https://stickerly.pstatic.net/sticker_pack/0knEEl7yBa4AjJB6dADgw/B32JGP/13/d672181d-3b0d-4935-b777-cadccbbbd6e3.png" alt="Bimba cuore con le mani">
+        </div>
+        <button id="chiudi">Chiudi</button>
+    </div>
+
+<script>
+const noBtn = document.getElementById('no');
+const siBtn = document.getElementById('si');
+const container = document.getElementById('container-btn');
+
+noBtn.addEventListener('mouseover', sposta);
+noBtn.addEventListener('click', sposta);
+
+function sposta() {
+    const btnWidth = noBtn.offsetWidth;
+    const btnHeight = noBtn.offsetHeight;
+    const maxX = container.clientWidth - btnWidth;
+    const maxY = container.clientHeight - btnHeight;
+
+    let x, y, attempts = 0;
+    do {
+        x = Math.floor(Math.random() * maxX);
+        y = Math.floor(Math.random() * maxY);
+        var overlapX = (x < siBtn.offsetLeft + siBtn.offsetWidth) && (x + btnWidth > siBtn.offsetLeft);
+        var overlapY = (y < siBtn.offsetTop + siBtn.offsetHeight) && (y + btnHeight > siBtn.offsetTop);
+        attempts++;
+        if(attempts > 50) break;
+    } while(overlapX && overlapY);
+
+    noBtn.style.position = 'absolute';
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+}
+
+// gestione popup
+const popup = document.getElementById('popup');
+const overlay = document.getElementById('overlay');
+const chiudi = document.getElementById('chiudi');
+
+siBtn.addEventListener('click', () => {
+    overlay.style.display = 'block';
+    popup.style.display = 'block';
+});
+
+chiudi.addEventListener('click', () => {
+    popup.style.display = 'none';
+    overlay.style.display = 'none';
+});
+</script>
+</body>
+</html>
+

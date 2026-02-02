@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>mini_quiz</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css"/>
+</head>
+
+<body>
+    <div class="blocco">
+        <h1>Fai il quiz e scopri cosa ho da dirti!</h1>
+        <h3>Che giorno mi hai scritto per la prima volta?</h3>
+        <input type="number" id="giorno" name="giorno" placeholder="Inserisci il giorno">
+        <button type="button" onclick="esecuzione1()" class="bottone1">INVIO RISPOSTA</button>
+    </div>
+
+    <!-- POPUP PERSONALIZZATO -->
+    <div id="overlay"></div>
+    <div id="popup">
+        <h2>parti malissimo! Non ci siamo 😌</h2>
+        <button id="chiudi">Chiudi</button>
+    </div>
+
+<script>
+function esecuzione1(){
+    let risposta = parseInt(document.getElementById("giorno").value);
+    const overlay = document.getElementById("overlay");
+    const popup = document.getElementById("popup");
+
+    if(risposta === 22){
+        window.location.href = "domanda1.html";
+    } else {
+        // Mostra il popup
+        overlay.style.display = "block";
+        popup.style.display = "block";
+    }
+}
+
+// Chiudi popup
+document.getElementById("chiudi").addEventListener("click", () => {
+    document.getElementById("popup").style.display = "none";
+    document.getElementById("overlay").style.display = "none";
+});
+</script>
+</body>
+</html>
+

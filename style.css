@@ -1,0 +1,346 @@
+/* BLOCCO PRINCIPALE */
+.blocco {
+    width: 80%;
+    max-width: 700px;
+    min-height: 500px;
+    background-color: #ff4d4d; /* rosso più morbido */
+    border: 3px solid #990000;
+    border-radius: 20px;       /* angoli arrotondati */
+    margin: 50px auto;         /* centra il blocco */
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3); /* leggero effetto ombra */
+    color: white;
+    font-family: 'Arial', sans-serif;
+}
+
+/* INPUT NUMERICI E TESTO */
+input[type="number"], input[type="text"] {
+    padding: 10px 15px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 2px solid #990000;
+    margin: 10px 0;
+    width: 200px;
+    text-align: center;
+}
+
+/* BOTTONI */
+button {
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 25px;       /* bottoni completamente tondi */
+    border: 2px solid #990000;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 10px;
+}
+
+/* Bottone rosso */
+.bottone1 {
+    background-color: #990000;
+    color: white;
+}
+
+.bottone1:hover {
+    background-color: #ff3333;
+}
+
+/* Bottone bianco */
+.bottone3 {
+    background-color: white;
+    color: #990000;
+}
+
+.bottone3:hover {
+    background-color: #ffcccc;
+}
+
+/* RADIO BUTTON */
+.opzioni {
+    display: flex;
+    flex-direction: column;
+    align-items: center;  /* tutto centrato */
+    margin: 20px 0;
+}
+
+.opzione {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* TESTI */
+h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+/* STILE GENERALE */
+body {
+    background-color: #ffe6e6;
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* BLOCCO PRINCIPALE */
+.blocco {
+    text-align: center;
+    margin-top: 50px;
+}
+
+/* CONTENITORE PULSANTI */
+#container-btn {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    width: 350px;
+    height: 80px;
+    margin: 30px auto;
+}
+
+/* PULSANTE NO */
+#no {
+    position: relative;
+    transition: all 0.3s ease;
+    z-index: 1;
+}
+
+/* STILE BOTTONI */
+.bottone1, .bottone3 {
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 25px;
+    border: 2px solid #990000;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* BOTTONI ROSSI */
+.bottone1 {
+    background-color: #990000;
+    color: white;
+}
+
+.bottone1:hover {
+    background-color: #ff3333;
+}
+
+/* BOTTONI BIANCHI */
+.bottone3 {
+    background-color: white;
+    color: #990000;
+}
+
+.bottone3:hover {
+    background-color: #ffcccc;
+}
+
+/* POPUP */
+#popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #fff0f0;
+    border: 3px solid #990000;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    width: 300px;
+    z-index: 1000;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+#popup img {
+    width: 150px;
+    margin-top: 10px;
+    border-radius: 15px;
+}
+
+#popup button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: 2px solid #990000;
+    background-color: #990000;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#popup button:hover {
+    background-color: #ff3333;
+}
+
+#overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 500;
+}
+
+/* IMMAGINI AFFIANCATE NEL POPUP */
+.immagini-popup {
+    display: flex;           /* mette le immagini in fila */
+    justify-content: center; /* centra le immagini */
+    gap: 10px;               /* spazio tra le immagini */
+    margin-top: 10px;
+}
+
+.immagini-popup img {
+    width: 120px;            /* dimensione immagini */
+    border-radius: 10px;     /* angoli arrotondati */
+}
+
+/* OVERLAY SFONDO */
+#overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 500;
+}
+
+/* POPUP */
+#popup {
+    display: none;
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #fff0f0;
+    border: 3px solid #990000;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    width: 300px;
+    z-index: 1000;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* BOTTONE CHIUDI */
+#popup button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: 2px solid #990000;
+    background-color: #990000;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#popup button:hover {
+    background-color: #ff3333;
+}
+/* POPUP PER RISPOSTA SBAGLIATA SECONDA DOMANDA */
+#popup-errore2 {
+    display: none;
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #fff0f0;
+    border: 3px solid #990000;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    width: 300px;
+    z-index: 1000;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+#popup-errore2 button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: 2px solid #990000;
+    background-color: #990000;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#popup-errore2 button:hover {
+    background-color: #ff3333;
+}
+
+/* OVERLAY COMUNE PER POPUP SECONDA DOMANDA */
+#overlay-errore2 {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 500;
+}
+/* POPUP PER DOMANDA PESCI */
+#popup-pesci {
+    display: none;
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #fff0f0;
+    border: 3px solid #990000;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    width: 300px;
+    z-index: 1000;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+#popup-pesci button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: 2px solid #990000;
+    background-color: #990000;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#popup-pesci button:hover {
+    background-color: #ff3333;
+}
+
+/* OVERLAY PER DOMANDA PESCI */
+#overlay-pesci {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 500;
+}
+

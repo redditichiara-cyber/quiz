@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>mini_quiz</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css"/>
+</head>
+
+<body>
+    <div class="blocco">
+        <h3>Penultima domanda 😏</h3>
+        <p>Come si riproducono i pesci?</p>
+
+        <form class="opzioni">
+            <label class="opzione">
+                <input type="radio" name="pesci" value="uova">
+                Depongono le uova
+            </label>
+            <label class="opzione">
+                <input type="radio" name="pesci" value="abbracci">
+                Con lunghi abbracci romantici
+            </label>
+            <label class="opzione">
+                <input type="radio" name="pesci" value="esterna">
+                tramite telecinesi, guardandosi negli occhi
+            </label>
+            <label class="opzione">
+                <input type="radio" name="pesci" value="bacio">
+                Con fecondazione esterna
+            </label>
+
+            <button type="button" onclick="controlla()" class="bottone1">INVIO RISPOSTA</button>
+        </form>
+    </div>
+
+    <!-- overlay e popup risposta sbagliata -->
+    <div id="overlay-pesci"></div>
+    <div id="popup-pesci">
+        <h2>Nope 😌 ripensa alla mia spiegazione</h2>
+        <button id="chiudi-pesci">Chiudi</button>
+    </div>
+
+<script>
+function controlla() {
+    let risposta = document.querySelector('input[name="pesci"]:checked');
+    const overlay = document.getElementById("overlay-pesci");
+    const popup = document.getElementById("popup-pesci");
+
+    if(!risposta) {
+        // mostra popup "seleziona una risposta"
+        overlay.style.display = "block";
+        popup.style.display = "block";
+        popup.querySelector("h2").textContent = "Seleziona una risposta 😌";
+        return;
+    }
+
+    if(risposta.value === "esterna") {
+        window.location.href = "finale.html";
+    } else {
+        // mostra popup risposta sbagliata
+        overlay.style.display = "block";
+        popup.style.display = "block";
+        popup.querySelector("h2").textContent = "Nope 😌 ripensa alla mia spiegazione";
+    }
+}
+
+// chiudi popup
+document.getElementById("chiudi-pesci").addEventListener("click", () => {
+    document.getElementById("popup-pesci").style.display = "none";
+    document.getElementById("overlay-pesci").style.display = "none";
+});
+</script>
+</body>
+</html>
+
+
+

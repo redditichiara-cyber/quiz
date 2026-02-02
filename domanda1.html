@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>mini_quiz</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css"/>
+</head>
+
+<body>
+    <div class="blocco">
+        <h1>BRAVO ❤️</h1>
+        <h3>Seconda domanda in arrivo…</h3>
+        <p>Che giorno ci siamo visti per la prima volta?</p>
+        <input type="number" id="uscita" name="uscita" placeholder="Giorno">
+        <input type="text" id="mese" name="mese" placeholder="Mese">
+        <button type="button" onclick="esecuzione2()" class="bottone1">INVIO RISPOSTA</button>
+    </div>
+
+    <!-- overlay e popup risposta sbagliata -->
+    <div id="overlay-errore2"></div>
+    <div id="popup-errore2">
+        <h2>No hai sbagliato, dai riprova</h2>
+        <button id="chiudi-errore2">Chiudi</button>
+    </div>
+
+<script>
+function esecuzione2() {
+    let giorno = parseInt(document.getElementById("uscita").value);
+    let mese = document.getElementById("mese").value.toLowerCase().trim();
+
+    const overlay = document.getElementById("overlay-errore2");
+    const popup = document.getElementById("popup-errore2");
+
+    if(giorno === 7 && mese === "dicembre") {
+        window.location.href = "domanda2.html";
+    } else {
+        // mostra il popup
+        overlay.style.display = "block";
+        popup.style.display = "block";
+    }
+}
+
+// chiudi popup
+document.getElementById("chiudi-errore2").addEventListener("click", () => {
+    document.getElementById("popup-errore2").style.display = "none";
+    document.getElementById("overlay-errore2").style.display = "none";
+});
+</script>
+</body>
+</html>
